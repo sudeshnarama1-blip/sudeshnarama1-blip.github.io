@@ -941,13 +941,13 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
  {t:'A good person to the world',c:'#3A2419',cards:['The dream: to be a good person to the world that gave her life.','The work: projects that help keep people safe and make travel greener.','Now showing: HIVE V2, Adaptive Evacuation and EcoTransit.']},
 
 ];
- $('#posters').innerHTML=AMB.map((a,i)=>`<button class="poster" style="--pc:${a.c}" data-i="${i}" data-cursor="Trailer"><span class="p-top">Coming soon</span><span class="p-title">${a.t}</span><span class="p-foot">A Rama Sudeshna production</span></button>`).join('');
+ $('#posters').innerHTML=AMB.map((a,i)=>`<button class="poster" style="--pc:${a.c}" data-i="${i}" data-cursor="Trailer"><span class="p-top">Coming soon</span><span class="p-title">${a.t}</span><span class="p-foot">A sanx.inframe production</span></button>`).join('');
  const ps=$$('.poster').map(el=>({el,x:0}));measureHooks.push(()=>ps.forEach(p=>{p.el.style.transform='none';const r=p.el.getBoundingClientRect();p.x=r.left+r.width/2+X}));
  frameHooks.push(()=>{const panel=panels[6];if(RM||!vis(panel.left,panel.w,0))return;ps.forEach(p=>{const rel=(p.x-X-VW/2)/VW;p.el.style.transform=`rotateY(${clamp(-rel*42,-40,40).toFixed(2)}deg) translateZ(${(-Math.abs(rel)*120).toFixed(1)}px)`;p.el.style.setProperty('--rot',(rel*-40).toFixed(1)+'deg')})});
  const tr=$('#trailer'),tt=$('#tText');let seq=[],k=0,timer=0,from=null;
  const show=()=>{clearTimeout(timer);if(k>=seq.length){closeT();return}tt.innerHTML=seq[k];tt.classList.remove('show');void tt.offsetWidth;tt.classList.add('show');S.click(.25,1100);timer=setTimeout(()=>{k++;show()},2800)};
  const closeT=()=>{clearTimeout(timer);if(tr.hidden)return;tr.hidden=true;modal=false;if(from)from.focus({preventScroll:true})};
- $$('.poster').forEach(b=>b.addEventListener('click',()=>{const a=AMB[+b.dataset.i];from=b;seq=[`<small>A Rama Sudeshna production</small>Coming soon`,...a.cards.map(c=>{const [h,...r]=c.split(': ');const tx=r.join(': ');return`<small>${h}</small>${tx.charAt(0).toUpperCase()+tx.slice(1)}`}),`<small>Coming soon</small>${a.t}`];k=0;tr.hidden=false;modal=true;flash();show();$('#tNext').focus({preventScroll:true})}));
+ $$('.poster').forEach(b=>b.addEventListener('click',()=>{const a=AMB[+b.dataset.i];from=b;seq=[`<small>A sanx.inframe production</small>Coming soon`,...a.cards.map(c=>{const [h,...r]=c.split(': ');const tx=r.join(': ');return`<small>${h}</small>${tx.charAt(0).toUpperCase()+tx.slice(1)}`}),`<small>Coming soon</small>${a.t}`];k=0;tr.hidden=false;modal=true;flash();show();$('#tNext').focus({preventScroll:true})}));
  $('#tNext').addEventListener('click',()=>{k++;show()});tt.addEventListener('click',()=>{k++;show()});$('#tClose').addEventListener('click',closeT);
  window.__closeT=closeT}
 
