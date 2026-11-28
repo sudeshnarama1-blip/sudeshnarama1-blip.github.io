@@ -398,7 +398,7 @@ button{font:inherit;color:inherit}
   <div class="ttl" data-speed=".12">
     <p class="act">Act III</p>
     <h2 class="rgb">Behind the lens</h2>
-    <p class="lead">Rama’s films, screened the old way. The curtains open as you arrive; pick a reel and the clapper marks the cut.</p>
+    <p class="lead">Sana’s films, screened the old way. The curtains open as you arrive; pick a reel and the clapper marks the cut.</p>
   </div>
   <div class="cinema-col">
     <div class="cinema" id="cinema">
@@ -435,7 +435,7 @@ button{font:inherit;color:inherit}
   <div class="ttl" data-speed=".12">
     <p class="act">Act IV</p>
     <h2 class="rgb">Off-screen</h2>
-    <p class="lead">Off the clock, on a contact sheet: the things Rama loves, noted in grease pencil. Move over it to look through the loupe.</p>
+    <p class="lead">Off the clock, on a contact sheet: the things Sana loves, noted in grease pencil. Move over it to look through the loupe.</p>
   </div>
   <div class="contact" id="contact"><div class="loupe" id="loupe" aria-hidden="true"><div class="lz" id="lz"></div></div></div>
 </section>
@@ -680,7 +680,7 @@ function evacField(st){const {C,R,wall,fire,I}=st,dist=new Int16Array(C*R).fill(
  while(q.length){const [x,y]=q.shift(),d=dist[I(x,y)];[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=C||ny>=R)return;const i=I(nx,ny);if(wall[i]||fire[i]||dist[i]<=d+1)return;dist[i]=d+1;q.push([nx,ny])})}st.dist=dist}
 function evacSpawn(st){const {C,R,wall,fire,I}=st;for(let k=0;k<200;k++){const x=1+Math.floor(st.rnd()*(C-2)),y=1+Math.floor(st.rnd()*(R-2));if(!wall[I(x,y)]&&!fire[I(x,y)]&&st.dist[I(x,y)]>3)return{c:x,r:y,nc:x,nr:y,p:1}}return{c:5,r:5,nc:5,nr:5,p:1}}
 
-const SETH=[['what can you do offline?','I run locally with Llama 3.2 through Ollama, so your questions stay on this machine.'],['who built you?','Rama built me in Python as a local AI assistant.'],['why run locally?','Privacy and speed. No internet connection needed to answer.']];
+const SETH=[['what can you do offline?','I run locally with Llama 3.2 through Ollama, so your questions stay on this machine.'],['who built you?','Sana built me in Python as a local AI assistant.'],['why run locally?','Privacy and speed. No internet connection needed to answer.']];
 const DEMO={
 persona:{init:()=>({k:0,s:0}),
  paint(c,w,h,t,st){const u=w/400,cx=w*.68,cy=h*.5;c.fillStyle='#120d16';c.fillRect(0,0,w,h);
@@ -814,7 +814,7 @@ const PROJ=[
 {reel:1,kind:'persona',name:'Persona Graph',line:'In production',desc:'Currently in production: an application that analyses a person through the algorithms of the internet apps they use, building a picture of who they are from the signals those platforms collect.',stack:['In development'],role:'In production now',hint:'Click to reshuffle the graph.'},
 {reel:1,kind:'park',name:'AeroPilot AI',line:'3D aircraft landing simulator',desc:'A 3D flight simulator built around landing an aircraft. The airport has a runway, taxiways, terminal buildings, hangars, runway lights and GLTF aircraft models. Manual Mode gives full control of pitch, roll, yaw, throttle, flaps and landing gear; AI Mode uses automated flight logic to guide the aircraft to the runway. Chase and pilot cameras give different views, and a landing assessment checks runway alignment, speed, gear position, descent rate and roll against the simulator’s safety conditions.',stack:['React','TypeScript','Vite','Three.js','React Three Fiber','Drei','GLTF models'],role:'Individual project',film:'media/aero-film.mp4',preview:'media/aero-preview.mp4',poster:'media/aero-poster.jpg',sketch:false,hint:''},
 {reel:2,kind:'evac',name:'Adaptive Evacuation',line:'All-hazard building evacuation system',desc:'In an emergency, the nearest exit can be the most dangerous one. This intelligent evacuation simulation responds to fires, floods, chemical leaks, earthquakes and security threats. A simulation engine models the building, occupants, hazards, doors and routes, and pathfinding recalculates safer routes as conditions change. Fire, chemical and security scenarios use a 2D architectural floor plan; floods and earthquakes use a transparent 3D building to show multiple floors and refuge areas. The long-term vision is to drive real buildings with sensors, ESP32 devices and LED floor guidance.',stack:['React','TypeScript','Three.js','Vite','Pathfinding'],role:'Individual project',film:'media/evac-film.mp4',preview:'media/evac-preview.mp4',poster:'media/evac-poster.jpg',links:[['View on GitHub','https://github.com/sudeshnarama1-blip/Smart-Evac-Aviation-System']],hint:'Click a room to start a fire and watch people reroute.'},
-{reel:2,kind:'hive',name:'HIVE V2',line:'Distributed emergency management',desc:'HIVE (Hazard Identification, Verification and Evaluation) V2, the Biomesh Evac Network, is a decentralised emergency-response network of ESP32 nodes talking over BLE mesh, with no Wi-Fi or server needed. Nodes verify hazards across multiple sensors and use an Adaptive Trust Quorum (ATQ) so they agree before raising an alert, and evacuation routing updates exit paths as hazards spread.',stack:['ESP32','BLE Mesh','IoT sensors','Adaptive Trust Quorum'],role:'Team project: Rama was the team’s researcher',hint:'Click any node to raise an alert from there.'},
+{reel:2,kind:'hive',name:'HIVE V2',line:'Distributed emergency management',desc:'HIVE (Hazard Identification, Verification and Evaluation) V2, the Biomesh Evac Network, is a decentralised emergency-response network of ESP32 nodes talking over BLE mesh, with no Wi-Fi or server needed. Nodes verify hazards across multiple sensors and use an Adaptive Trust Quorum (ATQ) so they agree before raising an alert, and evacuation routing updates exit paths as hazards spread.',stack:['ESP32','BLE Mesh','IoT sensors','Adaptive Trust Quorum'],role:'Team project: Sana was the team’s researcher',hint:'Click any node to raise an alert from there.'},
 {reel:2,kind:'water',name:'Smart Water Conservation',line:'IoT for saving water',desc:'An IoT project focused on conserving water.',stack:['IoT'],hint:'Click to open or close the valve yourself.'},
 {reel:2,kind:'gen',name:'GenAI and independent learning',line:'Survey-based journal article',desc:'A survey-based journal article on how university students use GenAI chatbots and what that means for independent learning. Written for a Woxsen University technical communication course.',stack:['Survey research','Technical writing'],role:'Team project: four researchers',film:'media/gen-film.mp4',preview:'media/gen-preview.mp4',poster:'media/gen-poster.jpg',explainer:true,hint:'Click to replay.'},
 {reel:2,kind:'pm',name:'PM2.5 in Indian cities',line:'Research on urban air pollution',desc:'Research on PM2.5 pollution trends in Indian cities.',stack:['Data analysis','Research'],role:'Research',film:'media/pm-film.mp4',preview:'media/pm-preview.mp4',poster:'media/pm-poster.jpg',explainer:true,hint:'Click or drag along the slider to change the haze.'}];
