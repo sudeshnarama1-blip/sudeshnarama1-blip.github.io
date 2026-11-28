@@ -447,7 +447,7 @@ button{font:inherit;color:inherit}
     <p class="act">Act V</p>
     <h2 class="rgb">Coming soon</h2>
     <p class="lead">The next releases from this studio. Click a poster to watch its trailer.</p>
-    <p class="sample">Sample posters drawn from Rama’s projects. Swap in her own goals in her own words.</p>
+    <p class="sample">The first poster is Rama’s own goal. The other two are drafts drawn from her projects.</p>
   </div>
   <div class="posters" id="posters"></div>
 </section>
@@ -937,8 +937,9 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
 
 /* coming soon */
 {const AMB=[
+ {t:'The aspiring filmmaker',c:'#5A1A14',cards:['The dream: to become a filmmaker.','The plan: to build a career in work she truly loves.','Now showing: her photography, editing and first films.']},
  {t:'AI for disaster response',c:'#3A2419',cards:['The dream: systems that help people get out of danger safely.','The plan: simulation, mesh networks and smarter evacuation.','Now showing: HIVE V2 and an adaptive evacuation simulator.']},
- {t:'Stories told on film',c:'#5A1A14',cards:['The dream: short films that make people feel something.','The plan: keep shooting, editing and learning the craft.','Now showing: her own films and photographs.']},
+
  {t:'Research for cleaner cities',c:'#1F3A3A',cards:['The dream: data that helps cities breathe easier.','The plan: grow coursework research into published work.','Now showing: PM2.5 pollution trends in Indian cities.']}];
  $('#posters').innerHTML=AMB.map((a,i)=>`<button class="poster" style="--pc:${a.c}" data-i="${i}" data-cursor="Trailer"><span class="p-top">Coming soon</span><span class="p-title">${a.t}</span><span class="p-foot">A Rama Sudeshna production</span></button>`).join('');
  const ps=$$('.poster').map(el=>({el,x:0}));measureHooks.push(()=>ps.forEach(p=>{p.el.style.transform='none';const r=p.el.getBoundingClientRect();p.x=r.left+r.width/2+X}));
@@ -946,7 +947,7 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
  const tr=$('#trailer'),tt=$('#tText');let seq=[],k=0,timer=0,from=null;
  const show=()=>{clearTimeout(timer);if(k>=seq.length){closeT();return}tt.innerHTML=seq[k];tt.classList.remove('show');void tt.offsetWidth;tt.classList.add('show');S.click(.25,1100);timer=setTimeout(()=>{k++;show()},2800)};
  const closeT=()=>{clearTimeout(timer);if(tr.hidden)return;tr.hidden=true;modal=false;if(from)from.focus({preventScroll:true})};
- $$('.poster').forEach(b=>b.addEventListener('click',()=>{const a=AMB[+b.dataset.i];from=b;seq=[`<small>A Rama Sudeshna production</small>Coming soon`,...a.cards.map(c=>{const [h,...r]=c.split(': ');return`<small>${h}</small>${r.join(': ')}`}),`<small>Coming soon</small>${a.t}`];k=0;tr.hidden=false;modal=true;flash();show();$('#tNext').focus({preventScroll:true})}));
+ $$('.poster').forEach(b=>b.addEventListener('click',()=>{const a=AMB[+b.dataset.i];from=b;seq=[`<small>A Rama Sudeshna production</small>Coming soon`,...a.cards.map(c=>{const [h,...r]=c.split(': ');const tx=r.join(': ');return`<small>${h}</small>${tx.charAt(0).toUpperCase()+tx.slice(1)}`}),`<small>Coming soon</small>${a.t}`];k=0;tr.hidden=false;modal=true;flash();show();$('#tNext').focus({preventScroll:true})}));
  $('#tNext').addEventListener('click',()=>{k++;show()});tt.addEventListener('click',()=>{k++;show()});$('#tClose').addEventListener('click',closeT);
  window.__closeT=closeT}
 
