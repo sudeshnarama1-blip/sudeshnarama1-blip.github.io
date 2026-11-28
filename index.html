@@ -447,7 +447,7 @@ button{font:inherit;color:inherit}
     <p class="act">Act V</p>
     <h2 class="rgb">Coming soon</h2>
     <p class="lead">The next releases from this studio. Click a poster to watch its trailer.</p>
-    <p class="sample">The first poster is Rama’s own goal. The other two are drafts drawn from her projects.</p>
+    
   </div>
   <div class="posters" id="posters"></div>
 </section>
@@ -938,9 +938,10 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
 /* coming soon */
 {const AMB=[
  {t:'The aspiring filmmaker',c:'#5A1A14',cards:['The dream: to become a filmmaker.','The plan: to build a career in work she truly loves.','Now showing: her photography, editing and first films.']},
- {t:'AI for disaster response',c:'#3A2419',cards:['The dream: systems that help people get out of danger safely.','The plan: simulation, mesh networks and smarter evacuation.','Now showing: HIVE V2 and an adaptive evacuation simulator.']},
+ {t:'A life lived fully',c:'#1F3A3A',cards:['The dream: to be happy and enjoy life to the fullest.','The reason: we all live only once.','Now showing: pool, cars, music, nature and the beach.']},
+ {t:'A good person to the world',c:'#3A2419',cards:['The dream: to be a good person to the world that gave her life.','The work: projects that help keep people safe and make travel greener.','Now showing: HIVE V2, Adaptive Evacuation and EcoTransit.']},
 
- {t:'Research for cleaner cities',c:'#1F3A3A',cards:['The dream: data that helps cities breathe easier.','The plan: grow coursework research into published work.','Now showing: PM2.5 pollution trends in Indian cities.']}];
+];
  $('#posters').innerHTML=AMB.map((a,i)=>`<button class="poster" style="--pc:${a.c}" data-i="${i}" data-cursor="Trailer"><span class="p-top">Coming soon</span><span class="p-title">${a.t}</span><span class="p-foot">A Rama Sudeshna production</span></button>`).join('');
  const ps=$$('.poster').map(el=>({el,x:0}));measureHooks.push(()=>ps.forEach(p=>{p.el.style.transform='none';const r=p.el.getBoundingClientRect();p.x=r.left+r.width/2+X}));
  frameHooks.push(()=>{const panel=panels[6];if(RM||!vis(panel.left,panel.w,0))return;ps.forEach(p=>{const rel=(p.x-X-VW/2)/VW;p.el.style.transform=`rotateY(${clamp(-rel*42,-40,40).toFixed(2)}deg) translateZ(${(-Math.abs(rel)*120).toFixed(1)}px)`;p.el.style.setProperty('--rot',(rel*-40).toFixed(1)+'deg')})});
