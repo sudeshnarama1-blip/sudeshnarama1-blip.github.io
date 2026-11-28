@@ -267,7 +267,7 @@ button{font:inherit;color:inherit}
 .t-main{flex:1;padding:14px 16px;border-right:2px dashed rgba(36,22,15,.35)}
 .t-kind{display:block;font-size:13px;color:var(--inks)}
 .t-name{display:block;font-family:Limelight,Georgia,serif;font-size:clamp(20px,2.8vh,25px);line-height:1.15}
-.t-sub{display:block;font-size:14px;color:var(--inks)}
+.t-sub{display:block;font-size:14px;color:var(--inks);overflow-wrap:anywhere}
 .t-stub{width:70px;display:grid;place-items:center;font-size:13px;font-weight:500;writing-mode:vertical-rl;background:var(--beam);border-radius:0 6px 6px 0;transform-origin:0 0;color:var(--inks)}
 .ticket.torn .t-stub{animation:tear 1.3s forwards}
 @keyframes tear{25%{transform:translate(6px,3px) rotate(12deg)}100%{transform:translate(50px,160px) rotate(70deg);opacity:0}}
@@ -956,8 +956,8 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
  const one=CR.map(([r,n])=>`<p class="cr-role">${r}</p><p class="cr-name">${n}</p>`).join('');$('#credits').innerHTML=one+`<div aria-hidden="true">${one}</div>`}
 
 /* tickets */
-{const TIX=[['Email','Write to Rama',''],['LinkedIn','Connect',''],['GitHub','See the code','https://github.com/sudeshnarama1-blip'],['Instagram','Photography',''],['Films','Watch the reel',''],['Résumé','Download','']];
- $('#tickets').innerHTML=TIX.map(([n,s,url])=>`<a class="ticket" href="${url||'#'}" ${url?'target="_blank" rel="noopener"':'data-ph="1"'} data-name="${n}" data-cursor="Tear"><span class="t-main"><span class="t-kind">Admit one</span><span class="t-name">${n}</span><span class="t-sub">${s}</span></span><span class="t-stub" aria-hidden="true">${url?'Tear here':'Link to come'}</span></a>`).join('');
+{const TIX=[['Email','sudeshnarama1@<wbr>gmail.com','mailto:sudeshnarama1@gmail.com'],['LinkedIn','Connect',''],['GitHub','See the code','https://github.com/sudeshnarama1-blip'],['Instagram','Photography',''],['Films','Watch the reel',''],['Résumé','Download','']];
+ $('#tickets').innerHTML=TIX.map(([n,s,url])=>`<a class="ticket" href="${url||'#'}" ${url?(url.startsWith('mailto:')?'':'target="_blank" rel="noopener"'):'data-ph="1"'} data-name="${n}" data-cursor="Tear"><span class="t-main"><span class="t-kind">Admit one</span><span class="t-name">${n}</span><span class="t-sub">${s}</span></span><span class="t-stub" aria-hidden="true">${url?'Tear here':'Link to come'}</span></a>`).join('');
  $$('.ticket').forEach(a=>a.addEventListener('click',e=>{a.classList.remove('torn');void a.offsetWidth;a.classList.add('torn');S.click(.4,500);setTimeout(()=>a.classList.remove('torn'),1400);if(a.dataset.ph){e.preventDefault();toast(`The ${a.dataset.name} link is still to come.`)}}))}
 
 $('#encore').addEventListener('click',()=>{if(RM){go(0);return}store.set('seen','');resetIntro()});
