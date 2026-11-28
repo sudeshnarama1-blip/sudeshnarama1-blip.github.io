@@ -220,17 +220,17 @@ button{font:inherit;color:inherit}
 /* act IV */
 .sheet{background:var(--silver);color:var(--ink)}
 .sheet .act,.sheet .lead,.sheet .sample{color:var(--inks)}
-.contact{position:relative;flex:none;background:#16100c;padding:clamp(14px,2.4vh,28px) clamp(14px,2.4vh,28px) clamp(26px,4vh,44px);display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:clamp(26px,4vh,38px) clamp(8px,1.4vh,14px);border-radius:3px;box-shadow:0 30px 70px rgba(36,22,15,.28);overflow:visible}
-.cs{position:relative;height:min(14.5vh,22vw);aspect-ratio:3/2}
+.contact{position:relative;flex:none;background:#16100c;padding:clamp(44px,6vh,60px) clamp(16px,2.4vh,30px) clamp(30px,4.4vh,46px);display:flex;align-items:center;gap:clamp(16px,2.4vh,30px);border-radius:3px;box-shadow:0 30px 70px rgba(36,22,15,.28);overflow:visible}
+.cs{position:relative;flex:none;height:min(30vh,56vw);aspect-ratio:var(--ar,3/2)}
 .cs img{width:100%;height:100%;display:block;object-fit:cover;border-radius:1px}
 .cs-no{position:absolute;left:0;bottom:-21px;font-size:13px;color:#D8B25A}
 .mark{position:absolute;left:-12%;top:-20%;width:124%;height:140%;pointer-events:none;overflow:visible;z-index:3}
 .mark ellipse{fill:none;stroke:#E2382D;stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s ease}
 .contact.inview .mark ellipse{stroke-dashoffset:0}
-.cs-note{position:absolute;left:4%;top:-31px;z-index:3;font-family:Caveat,cursive;color:#FF6B5E;font-size:21px;white-space:nowrap;transform:rotate(-5deg);pointer-events:none}
+.cs-note{position:absolute;left:4%;top:-38px;z-index:3;font-family:Caveat,cursive;color:#FF6B5E;font-size:26px;white-space:nowrap;transform:rotate(-5deg);pointer-events:none}
 .loupe{position:absolute;width:220px;height:220px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:8;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 6px #2b2520,0 0 0 9px #8f8a80,0 24px 50px rgba(0,0,0,.5);background:#16100c}
 .loupe.on{opacity:1;transform:scale(1)}
-.loupe .lz{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column}
+.loupe .lz{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center}
 .loupe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 45%)}
 
 /* act V */
@@ -436,8 +436,7 @@ button{font:inherit;color:inherit}
   <div class="ttl" data-speed=".12">
     <p class="act">Act IV</p>
     <h2 class="rgb">Off-screen</h2>
-    <p class="lead">Everyday life on a contact sheet. Move over it to look through the loupe; the circled frames are favourites.</p>
-    <p class="sample">Sample frames and notes for now. Rama’s everyday photos go here.</p>
+    <p class="lead">Off the clock, on a contact sheet: the things Rama loves, noted in grease pencil. Move over it to look through the loupe.</p>
   </div>
   <div class="contact" id="contact"><div class="loupe" id="loupe" aria-hidden="true"><div class="lz" id="lz"></div></div></div>
 </section>
@@ -926,11 +925,12 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
  $('#lbBack').addEventListener('click',()=>{if(lbEl){lbEl.style.removeProperty('--r');lbEl.dataset.cursor='Hang';tray.appendChild(lbEl);empty.hidden=!!$('.print',line)}closeLb();S.click(.2,1200)})}
 
 /* contact sheet with loupe */
-{const box=$('#contact'),loupe=$('#loupe'),lz=$('#lz'),notes={2:'this light!',7:'Sunday walk',10:'keep',16:'again soon'},ZOOM=2.4;
- const cells=Array.from({length:18},(_,i)=>{const n=notes[i];return`<div class="cs" data-cursor="Look"><img src="${plates[(i+6)%plates.length]}" alt="Frame ${i+1}${n?', circled: '+n:''}">${n?`<svg class="mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="46" ry="42" transform="rotate(${(i%3)-1} 50 50)"/></svg><span class="cs-note" aria-hidden="true">${n}</span>`:''}<span class="cs-no" aria-hidden="true">${i+12}${i%2?'A':''}</span></div>`}).join('');
+{const box=$('#contact'),loupe=$('#loupe'),lz=$('#lz'),ZOOM=2.2;
+ const LIFE=[{src:'images/life-pool.jpg',w:1400,h:1400,n:'pool & power',alt:'A pool table racked for the break'},{src:'images/life-car.jpg',w:1400,h:587,n:'automobiles',alt:'A classic white Beetle on display'},{src:'images/life-music.jpg',w:1400,h:586,n:'music',alt:'A music player glowing in the dark'},{src:'images/life-nature.jpg',w:1050,h:1400,n:'nature',alt:'A carpet of small yellow flowers on campus'},{src:'images/life-beach.jpg',w:1050,h:1400,n:'beaches & fashion',alt:'A palm tree over a beach at dusk'}];
+ const cells=LIFE.map((ph,i)=>`<div class="cs" data-cursor="Look" style="--ar:${ph.w}/${ph.h}"><img src="${ph.src}" alt="${ph.alt}, labelled ${ph.n}"><span class="cs-note" aria-hidden="true">${ph.n}</span><span class="cs-no" aria-hidden="true">${i+12}${i%2?'A':''}</span></div>`).join('');
  loupe.insertAdjacentHTML('beforebegin',cells);lz.innerHTML=cells.replace(/ alt="[^"]*"/g,' alt=""');
  $$('.mark ellipse',box).forEach((e,k)=>{if(!e.closest('.loupe'))e.style.transitionDelay=(k*.35)+'s'});
- let seen=false,bx=0,bw=0;measureHooks.push(()=>{const r=box.getBoundingClientRect();bx=r.left+X;bw=r.width;const cs=getComputedStyle(box);lz.style.width=box.clientWidth+'px';lz.style.padding=cs.padding;lz.style.gap=cs.gap});
+ let seen=false,bx=0,bw=0;measureHooks.push(()=>{const r=box.getBoundingClientRect();bx=r.left+X;bw=r.width;const cs=getComputedStyle(box);lz.style.width=box.clientWidth+'px';lz.style.height=box.clientHeight+'px';lz.style.padding=cs.padding;lz.style.gap=cs.gap;lz.style.boxSizing='border-box'});
  frameHooks.push(()=>{if(!seen&&bx-X<VW*.75){seen=true;box.classList.add('inview')}});
  if(FINE)box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,R2=110;loupe.style.left=(x-R2)+'px';loupe.style.top=(y-R2)+'px';lz.style.transform=`translate(${-(x*ZOOM-R2)}px,${-(y*ZOOM-R2)}px) scale(${ZOOM})`;loupe.classList.add('on')});
  box.addEventListener('pointerleave',()=>loupe.classList.remove('on'))}
