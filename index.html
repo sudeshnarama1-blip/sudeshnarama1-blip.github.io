@@ -141,6 +141,8 @@ button{font:inherit;color:inherit}
 .frame.live canvas{filter:none}
 .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,248,225,.28),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
 .frame:hover .glare{opacity:1}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.frame.live video.on{opacity:1}
 .fplay{position:absolute;right:16px;bottom:16px;font-size:14px;background:var(--beam);color:var(--base);border-radius:99px;padding:8px 16px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .frame:hover .fplay,.frame:focus-visible .fplay,.frame.live .fplay{opacity:1;transform:none}
 .cap{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
@@ -156,6 +158,17 @@ button{font:inherit;color:inherit}
 @keyframes projin{from{transform:scale(.22);opacity:0;filter:brightness(2.4)}}
 .proj-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
 #pCanvas{width:100%;aspect-ratio:4/3;display:block;border-radius:4px;background:#000;touch-action:none}
+#pVideo{width:100%;aspect-ratio:16/9;display:block;border-radius:4px;background:#000}
+#pVideo[hidden],#pCanvas[hidden],.ptabs[hidden],.demo-hint[hidden]{display:none}
+.ptabs{display:flex;gap:8px;margin-bottom:12px}
+.ptabs button{background:none;border:1px solid rgba(244,233,200,.35);border-radius:99px;padding:8px 16px;min-height:42px;cursor:pointer;font-size:14px}
+.ptabs button[aria-pressed=true]{background:var(--beam);color:var(--base)}
+.lbox{position:fixed;inset:0;z-index:87;background:rgba(10,4,3,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:clamp(16px,4vw,56px)}
+.lbox[hidden]{display:none}
+.lbox img{max-width:100%;max-height:76vh;object-fit:contain;box-shadow:0 0 0 10px #F1ECE2,0 40px 90px rgba(0,0,0,.6);animation:lbin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbin{from{opacity:0;transform:translateX(12vw) rotate(3deg)}}
+.lbox p{color:#F6D9CF;font-size:15px;text-align:center}
+.lbox div{display:flex;gap:10px}
 .demo-hint{font-size:14px;color:var(--soft);margin-top:10px}
 .preel{font-size:14px;color:var(--soft)}
 #pTitle{font-size:clamp(32px,3.6vw,48px);margin:6px 0 16px}
@@ -191,9 +204,9 @@ button{font:inherit;color:inherit}
 /* darkroom */
 .darkroom{background:radial-gradient(ellipse 80% 70% at 40% 0%,#62150e 0,var(--safe) 66%);color:#F6D9CF}
 .darkroom .act,.darkroom .lead,.darkroom .sample{color:#E9B8AC}
-.tray{flex:none;background:#1a0705;border-radius:12px;padding:clamp(14px,2.4vh,28px);display:grid;grid-template-columns:repeat(3,auto);gap:clamp(10px,1.8vh,20px);box-shadow:inset 0 0 0 8px #2c0d0a,inset 0 24px 60px rgba(0,0,0,.6)}
-.print{position:relative;display:block;height:min(20vh,30vw);aspect-ratio:3/2;background:#F1ECE2;border:0;padding:0;cursor:pointer;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.45);--dev:0}
-.print .ph{position:absolute;inset:6px;background-size:cover;background-position:center;opacity:var(--dev);filter:grayscale(1) sepia(.4) contrast(1.05) blur(calc((1 - var(--dev)) * 7px))}
+.tray{flex:none;background:#1a0705;border-radius:12px;padding:clamp(14px,2.4vh,28px);display:grid;grid-template-columns:repeat(2,auto);align-items:center;justify-items:center;gap:clamp(10px,1.8vh,20px);box-shadow:inset 0 0 0 8px #2c0d0a,inset 0 24px 60px rgba(0,0,0,.6)}
+.print{position:relative;display:block;height:min(21vh,34vw);aspect-ratio:var(--ar,3/2);background:#F1ECE2;border:0;padding:0;cursor:pointer;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.45);--dev:0}
+.print .ph{position:absolute;inset:6px;background-size:cover;background-position:center;opacity:var(--dev);filter:saturate(var(--dev)) sepia(calc((1 - var(--dev)) * .7)) blur(calc((1 - var(--dev)) * 7px))}
 .print.dev{--dev:1!important}
 .print.dev .ph{transition:opacity 2.4s,filter 2.4s}
 .dry{flex:none;position:relative;width:min(70vw,980px);height:min(58vh,560px)}
@@ -291,7 +304,7 @@ button{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}
-.print .ph{opacity:1;filter:grayscale(1) sepia(.4)}
+.print .ph{opacity:1;filter:none}
 .mark ellipse{stroke-dashoffset:0}
 .curtain{display:none}
 #grain{display:none}
@@ -412,11 +425,10 @@ button{font:inherit;color:inherit}
   <div class="ttl" data-speed=".12">
     <p class="act">Act III, continued</p>
     <h2 class="rgb">The darkroom</h2>
-    <p class="lead">Prints develop as they slide under the safelight. Point at one to hurry it along, then click to hang it on the line.</p>
-    <p class="sample">Sample prints for now. Rama’s photographs go here.</p>
+    <p class="lead">Rama’s photographs develop as they slide under the safelight. Point at one to hurry it along, click to hang it on the line, then click a hung print to see it full size.</p>
   </div>
   <div class="tray" id="tray"></div>
-  <div class="dry"><div class="string"></div><p class="line-empty" id="lineEmpty">Hung prints dry here. Click one to put it back.</p><div class="line" id="line"></div></div>
+  <div class="dry"><div class="string"></div><p class="line-empty" id="lineEmpty">Hung prints dry here. Click one to see it full size.</p><div class="line" id="line"></div></div>
 </section>
 
 <section class="panel sheet rowm" data-act="Off-screen" aria-label="Act IV: Off-screen">
@@ -460,7 +472,7 @@ button{font:inherit;color:inherit}
   <div class="proj-screen">
     <button class="proj-close" id="pClose">Close</button>
     <div class="proj-grid">
-      <div><canvas id="pCanvas" aria-label="Interactive demo"></canvas><p class="demo-hint" id="pHint"></p></div>
+      <div><div class="ptabs" id="ptabs" role="group" aria-label="View"><button id="tabFilm" aria-pressed="true">Watch the film</button><button id="tabDemo" aria-pressed="false">Try the sketch</button></div><video id="pVideo" controls playsinline preload="none"></video><canvas id="pCanvas" aria-label="Interactive demo"></canvas><p class="demo-hint" id="pHint"></p></div>
       <div>
         <p class="preel" id="pReel"></p>
         <h3 id="pTitle"></h3>
@@ -469,7 +481,7 @@ button{font:inherit;color:inherit}
         <ul class="stack-list" id="pStack"></ul>
         <p id="pRole"></p>
         <div id="pLinks"></div>
-        <p class="film-note">Project film coming soon. This demo is an illustrative sketch of the idea, not real data.</p>
+        <p class="film-note" id="pNote"></p>
       </div>
     </div>
   </div>
@@ -478,6 +490,7 @@ button{font:inherit;color:inherit}
   <div class="tbig" id="tText" tabindex="-1"></div>
   <div class="t-ctrl"><button class="navbtn" id="tNext">Next</button><button class="navbtn" id="tClose">Close</button></div>
 </div>
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Photograph" hidden><img id="lbImg" alt=""><p id="lbCap"></p><div><button class="navbtn" id="lbBack">Put back in tray</button><button class="navbtn" id="lbClose">Close</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -783,9 +796,9 @@ gen:{init:()=>({s:0}),
 /* ===== act II: projects on the strip ===== */
 const REELS={1:'Software and AI',2:'Simulation and systems',3:'IoT and research'};
 const PROJ=[
-{reel:1,kind:'eco',name:'EcoTransit',line:'Campus green-mobility app',desc:'A campus mobility web app that helps students find low-emission transport, share rides on the same route and see how much CO₂ their choices save. Students can book electric vehicles, bicycles and shared rides with live seat counts, schedule trips, and track their impact on a campus leaderboard. It installs on a phone like an app.',stack:['Java','JSP','Apache Tomcat','MySQL','PWA','Capacitor','Docker on Render'],role:'Live, with an Android app',links:[['Open the live app','https://ecotransit-zax7.onrender.com'],['View on GitHub','https://github.com/sudeshnarama1-blip/EcoTransit'],['Android app','https://github.com/sudeshnarama1-blip/EcoTransit/releases/latest/download/EcoTransit.apk']],hint:'Click the map to set a new destination.'},
+{reel:1,kind:'eco',name:'EcoTransit',line:'Campus green-mobility app',desc:'A campus mobility web app that helps students find low-emission transport, share rides on the same route and see how much CO₂ their choices save. Students can book electric vehicles, bicycles and shared rides with live seat counts, schedule trips, and track their impact on a campus leaderboard. It installs on a phone like an app.',stack:['Java','JSP','Apache Tomcat','MySQL','PWA','Capacitor','Docker on Render'],role:'Live, with an Android app',film:'media/eco-film.mp4',preview:'media/eco-preview.mp4',links:[['Open the live app','https://ecotransit-zax7.onrender.com'],['View on GitHub','https://github.com/sudeshnarama1-blip/EcoTransit'],['Android app','https://github.com/sudeshnarama1-blip/EcoTransit/releases/latest/download/EcoTransit.apk']],hint:'Click the map to set a new destination.'},
 {reel:1,kind:'seth',name:'Seth',line:'A local AI assistant',desc:'A personal AI assistant that runs locally on the computer instead of in the cloud.',stack:['Python','Ollama','Llama 3.2'],hint:'Click the terminal to ask Seth the next question.'},
-{reel:1,kind:'uni',name:'UniTrack',line:'Your semester, in one dashboard',desc:'A student productivity app that brings attendance, CGPA, assignments and focused study time into one dashboard: subject-wise attendance, a semester CGPA tracker, assignments by status and a 45-minute Focus Mode timer. It works on desktop and phone, installs to the home screen and deploys automatically with GitHub Actions.',stack:['React 19','React Router','Tailwind CSS 4','Vite','PWA','Capacitor','GitHub Actions'],role:'Live, with an Android app',links:[['Open the live app','https://sudeshnarama1-blip.github.io/UniTrack/'],['View on GitHub','https://github.com/sudeshnarama1-blip/UniTrack'],['Android app','https://github.com/sudeshnarama1-blip/UniTrack/releases/latest/download/UniTrack.apk']],hint:'Click to reshuffle the dashboard.'},
+{reel:1,kind:'uni',name:'UniTrack',line:'Your semester, in one dashboard',desc:'Students juggle attendance, deadlines, study schedules and productivity across too many apps. UniTrack brings those tools into one personalised dashboard: subject-wise attendance for Programming, Data Structures and Algorithms, Databases, Computer Networks and Operating Systems, a semester CGPA tracker, assignment management and a Focus Mode for concentrated study. The build also explored backend integration with Supabase and MongoDB, and UniAssist, an AI academic chatbot, is planned next.',film:'media/uni-film.mp4',preview:'media/uni-preview.mp4',stack:['React 19','React Router','Tailwind CSS 4','Vite','PWA','Capacitor','GitHub Actions','Supabase and MongoDB (explored)'],role:'Live, with an Android app',links:[['Open the live app','https://sudeshnarama1-blip.github.io/UniTrack/'],['View on GitHub','https://github.com/sudeshnarama1-blip/UniTrack'],['Android app','https://github.com/sudeshnarama1-blip/UniTrack/releases/latest/download/UniTrack.apk']],hint:'Click to reshuffle the dashboard.'},
 {reel:2,kind:'hive',name:'HIVE V2',line:'Distributed emergency management',desc:'HIVE stands for Hazard Identification, Verification and Evaluation: a distributed emergency-management system. Version 2 is the Biomesh Evac Network, with a full technical specification and simulation demos.',stack:['Distributed systems','Simulation'],role:'Team project',hint:'Click any node to raise an alert from there.'},
 {reel:2,kind:'evac',name:'Adaptive Evacuation',line:'All-hazard building evacuation',desc:'An all-hazard building evacuation simulation that adapts as conditions inside the building change.',stack:['React 19','TypeScript','Three.js','Vite'],role:'Individual project',links:[['View on GitHub','https://github.com/sudeshnarama1-blip/Smart-Evac-Aviation-System']],hint:'Click a room to start a fire and watch people reroute.'},
 {reel:2,kind:'park',name:'AI Parking and 3D Airport',line:'Smart parking and airport simulation',desc:'An AI parking system together with a 3D airport simulation.',stack:['Details coming soon'],hint:'Click a parking space to fill or empty it.'},
@@ -795,11 +808,11 @@ const PROJ=[
 {reel:3,kind:'gen',name:'GenAI and independent learning',line:'Survey-based journal article',desc:'A survey-based journal article on how university students use GenAI chatbots and what that means for independent learning. Written for a Woxsen University technical communication course.',stack:['Survey research','Technical writing'],role:'Course project',hint:'Click to replay.'}];
 {const counts={};PROJ.forEach(p=>counts[p.reel]=(counts[p.reel]||0)+1);let html='',cr=0;
  PROJ.forEach((p,i)=>{if(p.reel!==cr){cr=p.reel;html+=`<div class="reelcard" data-speed=".06"><p>Reel ${cr}</p><h3>${REELS[cr]}</h3><p>${counts[cr]} projects</p></div>`}
-  html+=`<article class="pj"><button class="frame" data-i="${i}" data-cursor="Project" aria-label="Project ${p.name}: open the interactive demo"><span class="frame-in"><canvas aria-hidden="true"></canvas><span class="glare"></span><span class="fplay">Project it</span></span></button><div class="cap"><h3>${p.name}</h3><p>${p.line}</p></div></article>`});
+  html+=`<article class="pj"><button class="frame" data-i="${i}" data-cursor="Project" aria-label="Project ${p.name}: open the interactive demo"><span class="frame-in"><canvas aria-hidden="true"></canvas>${p.preview?`<video muted loop playsinline preload="none" src="${p.preview}" aria-hidden="true"></video>`:""}<span class="glare"></span><span class="fplay">Project it</span></span></button><div class="cap"><h3>${p.name}</h3><p>${p.line}</p></div></article>`});
  const reels=$('#reels');reels.insertAdjacentHTML('beforebegin',html);reels.remove()}
 $$('.reelcard[data-speed]').forEach(el=>par.push({el,speed:+el.dataset.speed,cx:0}));
 
-const minis=$$('.frame').map(fr=>{const i=+fr.dataset.i,cv=$('canvas',fr),d=DEMO[PROJ[i].kind];return{fr,cv,ctx:cv.getContext('2d'),d,st:d.init(),hover:false,w:0,h:0,drawn:false,left:0,width:0,live:false}});
+const minis=$$('.frame').map(fr=>{const i=+fr.dataset.i,cv=$('canvas',fr),d=DEMO[PROJ[i].kind];return{vid:$('video',fr),fr,cv,ctx:cv.getContext('2d'),d,st:d.init(),hover:false,w:0,h:0,drawn:false,left:0,width:0,live:false}});
 measureHooks.push(()=>{minis.forEach(m=>{const r=m.fr.getBoundingClientRect();m.left=r.left+X;m.width=r.width;const w=m.cv.clientWidth,h=m.cv.clientHeight;if(w&&(w!==m.w||h!==m.h)){const d=DPR(1.5);m.w=w;m.h=h;m.cv.width=w*d;m.cv.height=h*d;m.ctx.setTransform(d,0,0,d,0,0);m.drawn=false}})});
 minis.forEach(m=>{m.fr.addEventListener('pointerenter',()=>{m.hover=true;S.click(.08,2600)});
  m.fr.addEventListener('pointerleave',()=>{m.hover=false;$('.frame-in',m.fr).style.transform=''});
@@ -807,7 +820,8 @@ minis.forEach(m=>{m.fr.addEventListener('pointerenter',()=>{m.hover=true;S.click
  m.fr.addEventListener('click',()=>openProj(+m.fr.dataset.i,m.fr))});
 let miniLast=0;
 frameHooks.push(t=>{if(t-miniLast<1/45)return;miniLast=t;minis.forEach(m=>{if(!m.w||!vis(m.left,m.width,100))return;const c=m.left+m.width/2-X-VW/2,live=m.hover||Math.abs(c)<VW*.28;
-  if(live!==m.live){m.live=live;m.fr.classList.toggle('live',live)}
+  if(live!==m.live){m.live=live;m.fr.classList.toggle('live',live);if(m.vid){if(live){const pr=m.vid.play();if(pr)pr.then(()=>m.vid.classList.add('on')).catch(()=>{})}else m.vid.pause()}}
+  if(m.vid&&m.vid.classList.contains('on')&&live)return;
   if(live&&!RM){m.st.t=t;m.d.paint(m.ctx,m.w,m.h,t,m.st)}else if(!m.drawn){m.st.t=2.2;m.d.paint(m.ctx,m.w,m.h,2.2,m.st);m.drawn=true}})});
 
 /* projector modal */
@@ -818,9 +832,14 @@ function openProj(i,from){const p=PROJ[i];lastFocus=from;modal=true;
  $('#pStack').innerHTML=p.stack.map(s=>`<li>${s}</li>`).join('');$('#pRole').textContent=p.role||'';$('#pHint').textContent=p.hint;
  $('#pLinks').innerHTML=(p.links||[]).map(([l,url])=>`<a class="plink" href="${url}" target="_blank" rel="noopener">${l}</a>`).join('')||'<span class="plink muted">Links coming soon</span>';
  proj.hidden=false;const r=from.getBoundingClientRect(),sr=pscreen.getBoundingClientRect();pscreen.style.setProperty('--ox',(r.left+r.width/2-sr.left)+'px');pscreen.style.setProperty('--oy',(r.top+r.height/2-sr.top)+'px');
- proj.classList.remove('opening');void proj.offsetWidth;proj.classList.add('opening');flash();S.click(.35,700);sizeP();const d=DEMO[p.kind];pInst={d,st:d.init()};$('#pClose').focus({preventScroll:true})}
-function closeProj(){if(proj.hidden)return;proj.hidden=true;pInst=null;modal=false;S.click(.2,900);if(lastFocus)lastFocus.focus({preventScroll:true})}
-tickers.add(t=>{if(pInst){if(pc.width!==Math.round(pc.clientWidth*DPR()))sizeP();pInst.st.t=t;pInst.d.paint(pctx,pc.clientWidth,pc.clientHeight,t,pInst.st)}});
+ proj.classList.remove('opening');void proj.offsetWidth;proj.classList.add('opening');flash();S.click(.35,700);const d=DEMO[p.kind];pInst={d,st:d.init()};
+ const pv=$('#pVideo');$('#ptabs').hidden=!p.film;$('#pNote').textContent=p.film?'The film is cut from a real screen recording of the app. The sketch is an illustration of the idea.':'Project film coming soon. This demo is an illustrative sketch of the idea, not real data.';
+ if(p.film){pv.src=p.film;setTab('film')}else{pv.removeAttribute('src');pv.load();setTab('demo')}
+ $('#pClose').focus({preventScroll:true})}
+function setTab(w){const film=w==='film',pv=$('#pVideo');pv.hidden=!film;pc.hidden=film;$('#pHint').hidden=film;$('#tabFilm').setAttribute('aria-pressed',film);$('#tabDemo').setAttribute('aria-pressed',!film);if(film){const pr=pv.play();if(pr)pr.catch(()=>{})}else{pv.pause();sizeP()}}
+$('#tabFilm').addEventListener('click',()=>setTab('film'));$('#tabDemo').addEventListener('click',()=>setTab('demo'));
+function closeProj(){if(proj.hidden)return;$('#pVideo').pause();proj.hidden=true;pInst=null;modal=false;S.click(.2,900);if(lastFocus)lastFocus.focus({preventScroll:true})}
+tickers.add(t=>{if(pInst&&!pc.hidden){if(pc.width!==Math.round(pc.clientWidth*DPR()))sizeP();pInst.st.t=t;pInst.d.paint(pctx,pc.clientWidth,pc.clientHeight,t,pInst.st)}});
 const pHit=e=>{const r=pc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
 pc.addEventListener('pointerdown',e=>{if(!pInst||!pInst.d.click)return;pDown=true;const [x,y,w,h]=pHit(e);pInst.d.click(pInst.st,x,y,w,h);S.click(.18,1800)});
 pc.addEventListener('pointermove',e=>{if(pDown&&pInst&&pInst.d.drag){const [x,y,w,h]=pHit(e);pInst.d.click(pInst.st,x,y,w,h)}});
@@ -873,17 +892,24 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
 
 /* darkroom */
 {const tray=$('#tray'),line=$('#line'),empty=$('#lineEmpty');
- tray.innerHTML=Array.from({length:6},(_,i)=>`<button class="print" data-cursor="Develop" aria-label="Print ${i+1}"><span class="ph" style="background-image:url(${plates[i]})"></span></button>`).join('');
+ const PHOTOS=[{src:'images/sunset.jpg',w:1800,h:755,alt:'Campus at sunset, seen through a window'},{src:'images/exit.jpg',w:1800,h:754,alt:'An exit sign glowing in a dark corridor'},{src:'images/tower.jpg',w:1800,h:1774,alt:'A concrete building against a blue evening sky'},{src:'images/lawn.jpg',w:1800,h:1350,alt:'Golden-hour clouds over the campus lawn'}];
+ tray.innerHTML=PHOTOS.map((ph,i)=>`<button class="print" data-cursor="Develop" data-src="${ph.src}" data-alt="${ph.alt}" style="--ar:${ph.w}/${ph.h}" aria-label="Photograph: ${ph.alt}"><span class="ph" style="background-image:url(${ph.src})"></span></button>`).join('');
  const prints=$$('.print',tray).map((el,i)=>({el,i,x:0,dev:0}));
  measureHooks.push(()=>prints.forEach(p=>{const r=p.el.getBoundingClientRect();p.x=r.left+r.width/2+X}));
  frameHooks.push(()=>{const panel=panels[4];if(!vis(panel.left,panel.w,0))return;prints.forEach(p=>{if(p.el.classList.contains('dev')||p.el.parentElement!==tray)return;const s=p.x-X,d=RM?1:clamp((VW*.9-s)/(VW*.5)-p.i*.08,0,1);if(Math.abs(d-p.dev)>.01){p.dev=d;p.el.style.setProperty('--dev',d.toFixed(3));if(d>=1){p.el.classList.add('dev');p.el.dataset.cursor='Hang'}}})});
  const develop=el=>{if(el.classList.contains('dev'))return;el.classList.add('dev');el.dataset.dt=Date.now();el.dataset.cursor='Hang';S.click(.08,4000)};
  $$('.print',tray).forEach(el=>{el.addEventListener('pointerenter',()=>develop(el));el.addEventListener('focus',()=>develop(el))});
  document.addEventListener('click',e=>{const el=e.target.closest('.print');if(!el)return;
-  if(el.parentElement===line){el.style.removeProperty('--r');tray.appendChild(el);empty.hidden=!!$('.print',line);el.dataset.cursor='Hang';S.click(.2,1200);return}
+  if(el.parentElement===line){openLb(el);return}
   if(!el.classList.contains('dev')){develop(el);return}
   if(Date.now()-(+el.dataset.dt||0)<700&&!RM)return;
-  el.style.setProperty('--r',((Math.random()*8)-4).toFixed(1)+'deg');el.dataset.cursor='Return';line.appendChild(el);empty.hidden=true;S.click(.3,700)})}
+  el.style.setProperty('--r',((Math.random()*8)-4).toFixed(1)+'deg');el.dataset.cursor='View';line.appendChild(el);empty.hidden=true;S.click(.3,700)});
+ const lb=$('#lbox');let lbEl=null;
+ const openLb=el=>{lbEl=el;$('#lbImg').src=el.dataset.src;$('#lbImg').alt=el.dataset.alt;$('#lbCap').textContent=el.dataset.alt;lb.hidden=false;modal=true;flash();S.click(.3,900);$('#lbClose').focus({preventScroll:true})};
+ const closeLb=()=>{if(lb.hidden)return;lb.hidden=true;modal=false;if(lbEl)lbEl.focus({preventScroll:true})};
+ window.__closeLb=closeLb;
+ $('#lbClose').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbImg')closeLb()});
+ $('#lbBack').addEventListener('click',()=>{if(lbEl){lbEl.style.removeProperty('--r');lbEl.dataset.cursor='Hang';tray.appendChild(lbEl);empty.hidden=!!$('.print',line)}closeLb();S.click(.2,1200)})}
 
 /* contact sheet with loupe */
 {const box=$('#contact'),loupe=$('#loupe'),lz=$('#lz'),notes={2:'this light!',7:'Sunday walk',10:'keep',16:'again soon'},ZOOM=2.4;
@@ -920,7 +946,7 @@ for(let i=0;i<24;i++)plates.push(plate(i+1));
  $$('.ticket').forEach(a=>a.addEventListener('click',e=>{a.classList.remove('torn');void a.offsetWidth;a.classList.add('torn');S.click(.4,500);setTimeout(()=>a.classList.remove('torn'),1400);if(a.dataset.ph){e.preventDefault();toast(`The ${a.dataset.name} link is still to come.`)}}))}
 
 $('#encore').addEventListener('click',()=>{if(RM){go(0);return}store.set('seen','');resetIntro()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!proj.hidden)closeProj();if(!$('#trailer').hidden)window.__closeT()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!proj.hidden)closeProj();if(window.__closeLb)window.__closeLb();if(!$('#trailer').hidden)window.__closeT()}
  if(e.key==='Tab'){if(!proj.hidden)trap(proj,e);else if(!$('#trailer').hidden)trap($('#trailer'),e)}});
 
 window.__go=x=>{go(x);X=TX};
